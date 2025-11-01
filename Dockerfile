@@ -4,7 +4,7 @@
 # ==========================================================
 FROM ubuntu:22.04
 
-LABEL maintainer="Erfan Hekmati <you@example.com>" \
+LABEL maintainer="Erfan Hekmati <erfanhekmati8@gmail.com>" \
       description="A lightweight Docker image to backup MongoDB databases to S3-compatible storage (e.g. MinIO, AWS S3)." \
       version="1.0.0"
 
