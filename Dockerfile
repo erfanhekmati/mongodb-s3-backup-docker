@@ -29,8 +29,7 @@ RUN mkdir -p /scripts /backups /var/log
 COPY backup.sh /scripts/backup.sh
 RUN chmod +x /scripts/backup.sh
 
-# Default cron schedule (or override with CRON_PRESET like EVERY_HOUR)
-ENV CRON_SCHEDULE="0 */6 * * *"
+ENV CRON_SCHEDULE="*/5 * * * *"
 
 # Copy entrypoint to export env vars for cron before starting
 COPY entrypoint.sh /entrypoint.sh
