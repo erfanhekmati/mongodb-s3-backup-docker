@@ -29,9 +29,12 @@ RUN mkdir -p /scripts /backups /var/log
 COPY backup.sh /scripts/backup.sh
 RUN chmod +x /scripts/backup.sh
 
-# Add cron job: every 6 hours
-RUN echo "0 */6 * * * root /scripts/backup.sh >> /var/log/cron.log 2>&1" > /etc/cron.d/mongo-backup \
-    && chmod 0644 /etc/cron.d/mongo-backup
+# Default cron schedule (or override with CRON_PRESET like EVERY_HOUR)
+ENV CRON_SCHEDULE="0 */6 * * *"
+
+# Copy entrypoint to export env vars for cron before starting
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 # Start cron in foreground
-CMD ["cron", "-f"]
+ENTRYPOINT ["/entrypoint.sh"]
